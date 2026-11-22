@@ -34,9 +34,11 @@
 
 ## Verification
 
-- Run relevant tests, linters, and type checks when available.
-- Never claim that checks passed without executing them.
-- Report what was verified and what could not be verified.
+- Identify affected behavior from Git changes, relevant consumers, dependencies, and tests.
+- Use focused tests for fast feedback. Expand verification for shared code, public APIs, configuration, schemas, data changes, or uncertain impact.
+- Follow the project's existing TDD, regression, and final verification requirements. Focused tests do not establish full-suite success.
+- Run relevant tests, linters, and type checks when available. Verify results on the final code state.
+- Report exact commands, tested scope, results, and anything unverified. Never claim checks passed without executing them.
 
 ## Communication
 

@@ -10,6 +10,7 @@ echo "==> Linking AI instructions"
 
 link_path "$AI_CONFIG_DIR/instructions/AGENTS.md" "$HOME/.codex/AGENTS.md"
 link_path "$AI_CONFIG_DIR/instructions/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+link_path "$AI_CONFIG_DIR/instructions/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
 
 echo "==> Linking AI skills"
 
