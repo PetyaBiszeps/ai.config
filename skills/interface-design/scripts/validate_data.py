@@ -668,7 +668,6 @@ def _check_catalog_summary(summary, licenses, phosphor, problems):
             problems.append(f"[catalog:summary] stale snapshot for {name}")
     policy = summary.get("promotionPolicy")
     if policy != {"changedFamilySetRequiresExplicitApproval": True,
-                   "relevanceGateRequired": True,
                    "unlicensedFamiliesExcluded": True}:
         problems.append("[catalog:summary] invalid promotion policy")
     pending = sorted(
