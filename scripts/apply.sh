@@ -12,11 +12,17 @@ link_path "$AI_CONFIG_DIR/instructions/AGENTS.md" "$HOME/.codex/AGENTS.md"
 link_path "$AI_CONFIG_DIR/instructions/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 link_path "$AI_CONFIG_DIR/instructions/AGENTS.md" "$HOME/.pi/agent/AGENTS.md"
 
-echo "==> Linking AI skills"
+echo "==> Removing legacy AI skill links"
 
-mkdir -p "$AI_CONFIG_DIR/skills"
+for target in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
+  [ -L "$target" ] || continue
 
-link_path "$AI_CONFIG_DIR/skills" "$HOME/.agents/skills"
-link_path "$AI_CONFIG_DIR/skills" "$HOME/.claude/skills"
+  case "$(readlink "$target")" in
+    "$AI_CONFIG_DIR/skills"|"$AI_CONFIG_DIR/agents/skills")
+      rm "$target"
+      echo "Removed: $target"
+      ;;
+  esac
+done
 
 echo "==> AI config applied"

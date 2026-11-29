@@ -2,17 +2,17 @@
 
 set -eu
 
-PACKAGE="npm:pi-superpowers-plus"
+PACKAGE="git:github.com/DietrichGebert/ponytail"
 
 if ! command -v pi >/dev/null 2>&1; then
-  echo "Error: Pi is not installed" >&2
-  exit 1
-fi
-
-if pi list | grep -Fq "$PACKAGE"; then
-  echo "==> Pi Superpowers Plus already installed"
+  echo "==> Skip: Pi is not installed"
   exit 0
 fi
 
-echo "==> Installing Pi Superpowers Plus"
+if pi list | grep -Fq "$PACKAGE"; then
+  echo "==> Pi Ponytail already installed"
+  exit 0
+fi
+
+echo "==> Installing Pi Ponytail"
 pi install "$PACKAGE"
