@@ -16,7 +16,11 @@ echo "==> Linking AI skills"
 
 mkdir -p "$AI_CONFIG_DIR/skills"
 
-link_path "$AI_CONFIG_DIR/skills" "$HOME/.agents/skills"
-link_path "$AI_CONFIG_DIR/skills" "$HOME/.claude/skills"
+for skill in "$AI_CONFIG_DIR"/skills/*; do
+  [ -f "$skill/SKILL.md" ] || continue
+
+  link_path "$skill" "$HOME/.agents/skills/$(basename "$skill")"
+  link_path "$skill" "$HOME/.claude/skills/$(basename "$skill")"
+done
 
 echo "==> AI config applied"
